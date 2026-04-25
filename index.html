@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tilapia Merah</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    .box {
+      max-width: 420px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    h1 {
+      text-align: center;
+      color: #c1121f;
+      margin-bottom: 5px;
+    }
+    .sub {
+      text-align: center;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+    .kira { background: #c1121f; color: white; }
+
+    /* Tukar sini jadi hijau WhatsApp */
+    .copy { background: #25D366; color: white; }
+
+    .reset { background: #ddd; color: black; }
+
+    textarea {
+      height: 170px;
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>🐟 TILAPIA MERAH</h1>
+    <div class="sub">Kiraan Harga Benih Ikan</div>
+
+    <label>Saiz Benih</label>
+    <select id="saiz">
+      <option value="2">2 inci - RM0.50 seekor</option>
+      <option value="3">3 inci - RM0.60 seekor</option>
+      <option value="4">4 inci - RM0.70 seekor</option>
+    </select>
+
+    <label>Jumlah Ekor</label>
+    <input type="number" id="jumlah" placeholder="Contoh: 500">
+
+    <button class="kira" onclick="kiraHarga()">Kira Harga</button>
+
+    <label>Result / Ayat Harga</label>
+    <textarea id="result" readonly></textarea>
+
+    <button class="copy" onclick="copyResult()">Copy Ayat Harga</button>
+    <button class="reset" onclick="resetForm()">Reset</button>
+  </div>
+
+<script>
+function kiraHarga() {
+  let saiz = document.getElementById("saiz").value;
+  let jumlah = parseInt(document.getElementById("jumlah").value);
+  let harga = 0;
+
+  if (!jumlah || jumlah <= 0) {
+    alert("Sila masukkan jumlah ekor yang betul.");
+    return;
+  }
+
+  if (jumlah < 100) {
+    harga = 1.00;
+  } else {
+    if (saiz == "2") harga = 0.50;
+    if (saiz == "3") harga = 0.60;
+    if (saiz == "4") harga = 0.70;
+  }
+
+  let total = jumlah * harga;
+
+  let ayat =
+`🐟 TILAPIA MERAH
+
+Saiz benih: ${saiz} inci
+Jumlah: ${jumlah} ekor
+Harga seekor: RM${harga.toFixed(2)}
+
+Jumlah keseluruhan: RM${total.toFixed(2)}`;
+
+  if (jumlah < 100) {
+    ayat += `
+
+Nota:
+Harga bawah 100 ekor adalah RM1.00 seekor.`;
+  }
+
+  document.getElementById("result").value = ayat;
+}
+
+function copyResult() {
+  let result = document.getElementById("result").value;
+
+  if (result === "") {
+    alert("Sila kira harga dahulu.");
+    return;
+  }
+
+  navigator.clipboard.writeText(result).then(function() {
+    alert("Ayat harga berjaya dicopy.");
+  });
+}
+
+function resetForm() {
+  document.getElementById("jumlah").value = "";
+  document.getElementById("result").value = "";
+}
+</script>
+
+</body>
+</html>
